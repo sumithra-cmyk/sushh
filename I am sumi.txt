@@ -382,6 +382,57 @@ db.students.aggregate([
   {$group: {_id: "$subject", avgMarks: {$avg: "$marks"}}}
 ])
 
+
+
+
+EXP-6
+wget https://downloads.apache.org/pig/pig-0.17.0/pig-0.17.0.tar.gz
+tar -xzf pig-0.17.0.tar.gz
+mv pig-0.17.0 pig
+nano .bashrc
+export PIG_HOME=$HOME/pig
+export PATH=$PATH:$PIG_HOME/bin
+export PIG_CLASSPATH=$HADOOP_HOME/etc/hadoop
+source .bashrc
+pig -version
+pig -help
+nano std.txt
+nano sports.txt
+pig -x local
+101,Sumithra,90,85,95,270
+102,Supriya,80,75,85,240
+103,Vishnu,95,90,90,275
+104,Pravallika,70,80,75,225
+105,Keerthi,88,92,85,265
+
+101,Sumithra,Cricket
+102,Supriya,Badminton
+103,Vishnu,Football
+104,Pravallika,Cricket
+105,Keerthi,Volleyball
+
+A = LOAD 'std.txt' USING PigStorage(',') AS (rollno:int, name:chararray, m1:int, m2:int, m3:int, total:int);
+DUMP A;
+
+B = ORDER A BY total DESC;
+DUMP B;
+
+D = GROUP A BY name;
+DUMP D;
+
+S = LOAD 'sports.txt' USING PigStorage(',') AS (rollno:int, name:chararray, game:chararray);
+E = JOIN A BY rollno, S BY rollno;
+DUMP E;
+
+C = FILTER A BY total > 250;
+DUMP C;
+
+G = FOREACH A GENERATE rollno, name;
+DUMP G;
+
+STORE G INTO 'output';
+quit;
+
 // Find highest marks by subject
 db.students.aggregate([
   {$group: {_id: "$subject", highest: {$max: "$marks"}}}
