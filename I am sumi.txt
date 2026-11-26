@@ -335,3 +335,54 @@ public class WordCount {
         System.exit(job.waitForCompletion(true) ? 0 : 1);
     }
 }
+
+
+EXP-5
+
+// Connect to database
+use BDA
+
+// Display collections
+show collections
+
+// Display all students
+db.students.find()
+
+// Count total students
+db.students.countDocuments()
+
+// Count students with marks greater than 80
+db.students.countDocuments({marks: {$gt: 80}})
+
+// Sort in ascending order
+db.students.find().sort({marks: 1})
+
+// Sort in descending order
+db.students.find().sort({marks: -1})
+
+// Display first 3 records
+db.students.find().limit(3)
+
+// Display top 3 students
+db.students.find().sort({marks: -1}).limit(3)
+
+// Skip first 2 records
+db.students.find().skip(2)
+
+// Skip 2 and display next 3
+db.students.find().sort({marks: -1}).skip(2).limit(3)
+
+// Find average marks
+db.students.aggregate([
+  {$group: {_id: null, avgMarks: {$avg: "$marks"}}}
+])
+
+// Find average marks by subject
+db.students.aggregate([
+  {$group: {_id: "$subject", avgMarks: {$avg: "$marks"}}}
+])
+
+// Find highest marks by subject
+db.students.aggregate([
+  {$group: {_id: "$subject", highest: {$max: "$marks"}}}
+])
