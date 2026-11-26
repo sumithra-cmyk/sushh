@@ -432,8 +432,3 @@ DUMP G;
 
 STORE G INTO 'output';
 quit;
-
-// Find highest marks by subject
-db.students.aggregate([
-  {$group: {_id: "$subject", highest: {$max: "$marks"}}}
-])
